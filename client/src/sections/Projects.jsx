@@ -8,7 +8,7 @@ import TransitionLink from '../components/TransitionLink'
 function ProjectCard({ project, index, total }) {
   return (
     <article className="project-card group relative w-full shrink-0 md:w-[min(72vw,1100px)]">
-      <TransitionLink to={`/work/${project.slug}`} title={project.title} data-cursor="View" className="block">
+      <TransitionLink to={`/work/${project.slug}`} title={project.title} data-cursor="View" className="vel-skew block">
         <Poster
           project={project}
           index={index}
@@ -17,7 +17,7 @@ function ProjectCard({ project, index, total }) {
         />
         <div className="mt-5 flex items-start justify-between gap-6">
           <div>
-            <h3 className="font-display text-[clamp(2.5rem,5vw,5rem)] uppercase leading-none">{project.title}</h3>
+            <h3 className="rgb-split font-display text-[clamp(2.5rem,5vw,5rem)] uppercase leading-none">{project.title}</h3>
             <p className="mt-2 font-serif text-xl italic text-ash md:text-2xl">{project.tagline}</p>
           </div>
           <div className="shrink-0 text-right font-mono text-[11px] uppercase tracking-[0.2em] text-ash">
@@ -56,6 +56,12 @@ export default function Projects() {
           },
         })
 
+        gsap.to('.sprockets', {
+          backgroundPositionX: () => -distance() * 0.6,
+          ease: 'none',
+          scrollTrigger: { trigger: '.work-pin', start: 'top top', end: () => `+=${distance()}`, scrub: 1, invalidateOnRefresh: true },
+        })
+
         gsap.fromTo('.work-progress', { scaleX: 0 }, {
           scaleX: 1,
           ease: 'none',
@@ -90,7 +96,7 @@ export default function Projects() {
   )
 
   return (
-    <section id="work" ref={root} className="relative">
+    <section id="work" data-scene="03 — Selected Work" ref={root} className="relative">
       <div className="work-pin relative overflow-hidden md:flex md:h-screen md:flex-col md:justify-center">
         <div
           ref={track}
@@ -98,7 +104,7 @@ export default function Projects() {
         >
           <header className="shrink-0 md:w-[34vw]">
             <SectionLabel index="03">Selected work</SectionLabel>
-            <h2 className="font-display mt-6 text-[clamp(4.5rem,12vw,12rem)] uppercase leading-[0.85]">
+            <h2 className="rgb-split font-display mt-6 text-[clamp(4.5rem,12vw,12rem)] uppercase leading-[0.85]">
               Now <br />
               <span className="font-serif normal-case italic text-amber">showing</span>
             </h2>
@@ -115,7 +121,10 @@ export default function Projects() {
           <div className="hidden shrink-0 md:block md:w-[10vw]" />
         </div>
 
-        <div className="absolute inset-x-10 bottom-8 hidden h-px bg-line md:block">
+        <div className="sprockets absolute inset-x-0 top-0 hidden md:block" aria-hidden="true" />
+        <div className="sprockets absolute inset-x-0 bottom-0 hidden md:block" aria-hidden="true" />
+
+        <div className="absolute inset-x-10 bottom-12 hidden h-px bg-line md:block">
           <div className="work-progress h-full origin-left bg-amber" />
         </div>
       </div>

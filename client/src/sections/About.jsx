@@ -9,15 +9,18 @@ export default function About() {
 
   useGSAP(
     () => {
-      const split = SplitText.create('.about-story', { type: 'words' })
+      // Rack focus: each line pulls from soft to sharp as it reaches the reading zone.
+      const split = SplitText.create('.about-story', { type: 'lines' })
       gsap.fromTo(
-        split.words,
-        { opacity: 0.12 },
+        split.lines,
+        { opacity: 0.15, filter: 'blur(10px)', y: 12 },
         {
           opacity: 1,
-          stagger: 0.1,
+          filter: 'blur(0px)',
+          y: 0,
+          stagger: 0.35,
           ease: 'none',
-          scrollTrigger: { trigger: '.about-story', start: 'top 80%', end: 'bottom 45%', scrub: true },
+          scrollTrigger: { trigger: '.about-story', start: 'top 85%', end: 'bottom 50%', scrub: true },
         },
       )
 
@@ -48,7 +51,7 @@ export default function About() {
   )
 
   return (
-    <section id="about" ref={root} className="relative px-6 py-32 md:px-10 md:py-48">
+    <section id="about" data-scene="01 — About" ref={root} className="relative px-6 py-32 md:px-10 md:py-48">
       <div className="grid gap-10 md:grid-cols-12">
         <div className="md:col-span-3">
           <SectionLabel index="01">About</SectionLabel>

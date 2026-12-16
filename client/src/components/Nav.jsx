@@ -4,6 +4,25 @@ import { gsap, ScrollTrigger, useGSAP } from '../lib/gsap'
 import { useLenis, scrollToTarget } from '../context/SmoothScroll'
 import { useIntroDone } from '../context/Intro'
 import TransitionLink from './TransitionLink'
+import { sound } from '../lib/sound'
+import { useSoundOn } from '../lib/useSound'
+
+function SoundToggle() {
+  const on = useSoundOn()
+  return (
+    <button
+      onClick={() => sound.toggle()}
+      aria-pressed={on}
+      aria-label={on ? 'Mute sound' : 'Play sound'}
+      className="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.2em]"
+    >
+      <span className={`eq flex h-3 items-end gap-[2px] ${on ? 'on' : ''}`}>
+        <span /><span /><span /><span />
+      </span>
+      <span className="hidden sm:inline">{on ? 'On' : 'Off'}</span>
+    </button>
+  )
+}
 
 const links = [
   { label: 'About', hash: '#about' },
@@ -71,6 +90,7 @@ export default function Nav() {
           Coimbatore · {time} IST
         </span>
 
+        <div className="flex items-center gap-6 md:gap-10">
         <ul className="flex gap-5 md:gap-8">
           {links.map(({ label, hash }) => (
             <li key={hash} className={hash === '#contact' ? '' : 'hidden sm:block'}>
@@ -85,6 +105,8 @@ export default function Nav() {
             </li>
           ))}
         </ul>
+        <SoundToggle />
+        </div>
       </nav>
     </header>
   )

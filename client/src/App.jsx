@@ -30,6 +30,8 @@ function Site() {
           </>
         )}
         <Cursor />
+        <div className="vignette" aria-hidden="true" />
+        <div className="flicker" aria-hidden="true" />
         <div className="grain" aria-hidden="true" />
       </TransitionProvider>
     </IntroContext.Provider>

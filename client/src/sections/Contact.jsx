@@ -83,33 +83,19 @@ export default function Contact() {
           scrollTrigger: { trigger: line, start: 'top 88%' },
         })
       })
-      gsap.from('.credit', {
-        opacity: 0,
-        y: 20,
-        stagger: 0.12,
-        duration: 1,
-        scrollTrigger: { trigger: '.credits', start: 'top 85%' },
-      })
     },
     { scope: root },
   )
 
-  const credits = [
-    ['Directed by', profile.name],
-    ['Starring', 'React · GSAP · Three.js'],
-    ['Score', 'Node.js · Express'],
-    ['Archive', 'MongoDB'],
-    ['Filmed in', profile.location],
-  ]
 
   return (
-    <section id="contact" ref={root} className="relative overflow-hidden border-t border-line">
+    <section id="contact" data-scene="06 — Contact" ref={root} className="relative overflow-hidden border-t border-line">
       <div className="px-6 pb-20 pt-32 md:px-10 md:pb-28 md:pt-48">
-        <SectionLabel index="05">Contact</SectionLabel>
+        <SectionLabel index="06">Contact</SectionLabel>
         <h2 className="mt-8 uppercase leading-[0.86]">
-          <span className="cta-line font-display block text-[clamp(3.5rem,13vw,14rem)]">Let&rsquo;s make</span>
+          <span className="cta-line rgb-split font-display block text-[clamp(3.5rem,13vw,14rem)]">Let&rsquo;s make</span>
           <span className="cta-line block font-serif text-[clamp(3.5rem,13vw,14rem)] normal-case italic text-amber">something</span>
-          <span className="cta-line font-display block text-[clamp(3.5rem,13vw,14rem)]">unforgettable</span>
+          <span className="cta-line rgb-split font-display block text-[clamp(3.5rem,13vw,14rem)]">unforgettable</span>
         </h2>
 
         <div className="mt-20 grid gap-16 md:mt-28 md:grid-cols-12">
@@ -133,16 +119,6 @@ export default function Contact() {
         </div>
       </div>
 
-      <div className="credits border-t border-line px-6 py-16 md:px-10">
-        <dl className="mx-auto grid max-w-3xl gap-4 text-center">
-          {credits.map(([role, name]) => (
-            <div key={role} className="credit grid grid-cols-2 gap-6">
-              <dt className="text-right font-mono text-[11px] uppercase tracking-[0.25em] text-ash">{role}</dt>
-              <dd className="text-left font-serif text-lg italic">{name}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
 
       <footer className="flex flex-col gap-6 border-t border-line px-6 py-8 text-sm text-ash md:flex-row md:items-center md:justify-between md:px-10">
         <p>© {YEAR} {profile.name}. All rights reserved.</p>

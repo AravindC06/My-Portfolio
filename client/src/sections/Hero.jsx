@@ -18,7 +18,7 @@ export default function Hero() {
 
       intro.current = gsap
         .timeline({ paused: true })
-        .from(title.chars, { yPercent: 115, duration: 1.6, stagger: 0.06, ease: 'expo.out' })
+        .from(title.chars, { yPercent: 115, filter: 'blur(14px)', duration: 1.8, stagger: 0.07, ease: 'expo.out' })
         .from(sub.words, { yPercent: 110, duration: 1.2, stagger: 0.05, ease: 'expo.out' }, 0.35)
         .from('.hero-fade', { opacity: 0, y: 16, duration: 1, stagger: 0.08 }, 0.6)
         .from('.hero-rule', { scaleX: 0, transformOrigin: '0% 50%', duration: 1.4, ease: 'expo.inOut' }, 0.4)
@@ -64,7 +64,7 @@ export default function Hero() {
           <p className="hero-sub mb-2 font-serif text-[clamp(1.6rem,4.2vw,3.75rem)] italic leading-none text-bone/90 md:mb-0">
             {profile.role} <span className="text-amber">&amp;</span> {profile.title}
           </p>
-          <h1 className="hero-title font-display origin-bottom uppercase leading-[0.82] tracking-[-0.01em] text-bone text-[clamp(5.5rem,26.5vw,30rem)]">
+          <h1 className="hero-title rgb-split font-display origin-bottom uppercase leading-[0.82] tracking-[-0.01em] text-bone text-[clamp(5.5rem,26.5vw,30rem)]">
             {profile.firstName}
           </h1>
           <div className="hero-rule mt-4 h-px w-full bg-bone/25" />

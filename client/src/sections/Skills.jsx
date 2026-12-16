@@ -34,7 +34,7 @@ export default function Skills() {
   )
 
   return (
-    <section ref={root} className="relative overflow-hidden border-y border-line py-28 md:py-40" aria-labelledby="skills-title">
+    <section ref={root} data-scene="02 — Toolkit" className="relative overflow-hidden border-y border-line py-28 md:py-40" aria-labelledby="skills-title">
       <div className="mb-14 flex items-end justify-between px-6 md:mb-20 md:px-10">
         <SectionLabel index="02">Toolkit</SectionLabel>
         <h2 id="skills-title" className="font-serif text-3xl italic text-bone/80 md:text-5xl">
@@ -42,7 +42,7 @@ export default function Skills() {
         </h2>
       </div>
 
-      <div className="skill-rows space-y-2 md:space-y-4">
+      <div className="skill-rows vel-skew space-y-2 md:space-y-4">
         {skills.map((group, i) => (
           <div key={group.group} className="skill-row relative">
             <span className="absolute left-6 top-1/2 z-10 -translate-y-1/2 border border-line bg-ink px-2 py-1 font-mono text-[10px] uppercase tracking-[0.25em] text-amber md:left-10">
@@ -55,7 +55,7 @@ export default function Skills() {
                     <li
                       key={item}
                       className={`font-display px-[0.25em] text-[clamp(3rem,9vw,9rem)] uppercase leading-[1.05] transition-colors duration-300 hover:text-amber ${
-                        i % 2 ? 'text-outline hover:[-webkit-text-stroke-color:var(--color-amber)]' : 'text-bone'
+                        i % 2 ? 'text-outline hover:[-webkit-text-stroke-color:var(--color-amber)]' : 'rgb-split text-bone'
                       }`}
                     >
                       {item}

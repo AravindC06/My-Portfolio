@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { gsap, ScrollTrigger, prefersReducedMotion } from '../lib/gsap'
 import { useLenis, scrollToTarget } from './SmoothScroll'
+import { sound } from '../lib/sound'
 
 const TransitionContext = createContext(() => {})
 
@@ -29,6 +30,7 @@ export function TransitionProvider({ children }) {
       if (prefersReducedMotion()) return arrive()
 
       busy.current = true
+      sound.whoosh(1.5)
       label.current.textContent = title || ''
       gsap
         .timeline({ onComplete: () => { busy.current = false } })

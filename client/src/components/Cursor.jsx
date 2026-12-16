@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { gsap } from '../lib/gsap'
+import { sound } from '../lib/sound'
 
 /** Dot + lagging ring. Ring grows and shows a label over [data-cursor] targets. */
 export default function Cursor() {
@@ -18,6 +19,7 @@ export default function Cursor() {
     const ry = gsap.quickTo(ring.current, 'y', { duration: 0.55, ease: 'power3' })
 
     let shown = false
+    let lastTarget = null
     const move = (e) => {
       if (!shown) {
         shown = true
@@ -29,6 +31,8 @@ export default function Cursor() {
 
     const over = (e) => {
       const target = e.target.closest('[data-cursor], a, button, input, textarea')
+      if (target && target !== lastTarget) sound.tick()
+      lastTarget = target
       const text = target?.dataset.cursor || ''
       label.current.textContent = text
       const size = text ? 96 : target ? 56 : 36
