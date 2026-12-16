@@ -1,16 +1,22 @@
 import mongoose from 'mongoose';
 
-export async function connectDB(uri) {
-  if (!uri) {
-    console.warn('MONGO_URI not set — API will serve 503 for data routes');
-    return;
+let pending = null;
+
+/** Connects once and caches the promise — safe to call on every request (serverless). */
+export function connectDB(uri = process.env.MONGO_URI) {
+  if (!uri) return Promise.resolve(false);
+  if (mongoose.connection.readyState === 1) return Promise.resolve(true);
+  if (!pending) {
+    pending = mongoose
+      .connect(uri, { serverSelectionTimeoutMS: 5000 })
+      .then(() => { console.log('MongoDB connected'); return true; })
+      .catch((err) => {
+        console.error('MongoDB connection failed:', err.message);
+        pending = null;
+        return false;
+      });
   }
-  try {
-    await mongoose.connect(uri);
-    console.log('MongoDB connected');
-  } catch (err) {
-    console.error('MongoDB connection failed:', err.message);
-  }
+  return pending;
 }
 
 export const dbReady = () => mongoose.connection.readyState === 1;

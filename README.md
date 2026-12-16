@@ -51,3 +51,12 @@ client/src
 server/src
   models/ · routes/ · middleware/ · config/ · seed.js
 ```
+
+## Hosting
+
+**GitHub Pages (static, live):** every push to `main` runs `.github/workflows/deploy-pages.yml`, which builds the client with
+`VITE_STATIC=true` and `VITE_BASE=/<repo-name>/`. In static mode the site uses the bundled content and the contact form opens the
+visitor's email app. One-time setup: repo **Settings → Pages → Source: GitHub Actions**.
+
+**Full stack (optional):** `vercel.json` + `api/index.js` run the Express API as a Vercel serverless function alongside the site.
+Set `MONGO_URI` and `ADMIN_TOKEN` in the Vercel project's environment variables.

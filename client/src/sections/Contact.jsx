@@ -2,16 +2,36 @@ import { useRef, useState } from 'react'
 import { gsap, SplitText, useGSAP } from '../lib/gsap'
 import { useContent } from '../context/Content'
 import { api } from '../lib/api'
+import { IS_STATIC } from '../lib/env'
 import { useLenis, scrollToTarget } from '../context/SmoothScroll'
 import SectionLabel from '../components/SectionLabel'
 import Magnetic from '../components/Magnetic'
 
-function ContactForm() {
+function validate({ name, email, message }) {
+  if (!name?.trim()) return 'Please add your name.'
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email?.trim() || '')) return 'Enter a valid email.'
+  if ((message?.trim() || '').length < 10) return 'Message is a bit short.'
+  return null
+}
+
+function ContactForm({ to }) {
   const [status, setStatus] = useState({ state: 'idle', msg: '' })
 
   const submit = async (e) => {
     e.preventDefault()
     const form = new FormData(e.currentTarget)
+    const values = Object.fromEntries(form)
+
+    // Static hosting (GitHub Pages): hand the message to the visitor's email app.
+    if (IS_STATIC) {
+      const problem = validate(values)
+      if (problem) return setStatus({ state: 'error', msg: problem })
+      const subject = `Portfolio enquiry from ${values.name.trim()}`
+      const body = `${values.message.trim()}\n\n— ${values.name.trim()}\n${values.email.trim()}`
+      window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+      return setStatus({ state: 'sent', msg: 'Opening your email app — just hit send.' })
+    }
+
     setStatus({ state: 'sending', msg: '' })
     try {
       await api.post('/contact', Object.fromEntries(form))
@@ -55,7 +75,7 @@ function ContactForm() {
         >
           <span className="absolute inset-0 origin-bottom scale-y-0 bg-amber transition-transform duration-500 ease-[var(--ease-expo)] group-hover:scale-y-100" />
           <span className="relative transition-colors duration-300 group-hover:text-ink">
-            {status.state === 'sending' ? 'Sending…' : 'Send message'}
+            {status.state === 'sending' ? 'Sending…' : IS_STATIC ? 'Write the email' : 'Send message'}
           </span>
         </button>
         <p role="status" className={`text-sm ${status.state === 'error' ? 'text-ember' : 'text-amber'}`}>{status.msg}</p>
@@ -114,7 +134,7 @@ export default function Contact() {
             </a>
           </div>
           <div className="md:col-span-7 md:col-start-6">
-            <ContactForm />
+            <ContactForm to={profile.email} />
           </div>
         </div>
       </div>

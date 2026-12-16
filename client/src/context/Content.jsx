@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import { api } from '../lib/api'
 import * as fallback from '../data/content'
+import { IS_STATIC } from '../lib/env'
 
 const ContentContext = createContext(null)
 
@@ -13,7 +14,10 @@ export function ContentProvider({ children }) {
 
   useEffect(() => {
     let alive = true
-    Promise.all([api.get('/projects'), api.get('/experience'), api.get('/skills')])
+    const load = IS_STATIC
+      ? Promise.reject(new Error('static build — no API'))
+      : Promise.all([api.get('/projects'), api.get('/experience'), api.get('/skills')])
+    load
       .then(([p, e, s]) => {
         const ok = [p, e, s].every((r) => Array.isArray(r.data) && r.data.length)
         if (!ok) throw new Error('empty')

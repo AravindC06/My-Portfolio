@@ -1,3 +1,5 @@
+import { asset } from '../lib/env'
+
 /**
  * Project "key art". Uses project.image when provided; otherwise renders a
  * generative poster from the project's accent colour, framed like a camera viewfinder.
@@ -8,7 +10,7 @@ export default function Poster({ project, index, className = '', innerClassName 
     <div className={`viewfinder relative overflow-hidden bg-coal ${className}`}>
       <div className={`absolute inset-[-12%] ${innerClassName}`}>
         {image ? (
-          <img src={image} alt="" className="h-full w-full object-cover" loading="lazy" />
+          <img src={asset(image)} alt="" className="h-full w-full object-cover" loading="lazy" />
         ) : (
           <div
             className="relative flex h-full w-full items-center justify-center"
